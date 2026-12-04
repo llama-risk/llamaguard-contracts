@@ -59,12 +59,13 @@ contract CapsProductionConfigTest is Test {
         assertEq(r.riskCouncil, RISK_COUNCIL);
     }
 
-    /// @dev Every reserve of the Pool except GHO, so one re-enabled later is already rate limited.
+    /// @dev Every reserve of the Pool, GHO included, so one re-enabled later is already rate limited.
     function test_production_assets() public view {
         CapsConfig.Assets memory a = CapsConfig.loadAssets(CapsConfig.loadMarket(LABEL).assets);
-        assertEq(a.reserves.length, 19);
-        assertEq(a.skip.length, 1);
-        assertEq(a.skip[0], 0x7dfF72693f6A4149b17e7C6314655f6A9F7c8B33, "GHO stays out of the rate limiter");
+        assertEq(a.reserves.length, 20);
+        assertEq(a.skip.length, 0);
+        assertEq(a.reserves[5].asset, 0x7dfF72693f6A4149b17e7C6314655f6A9F7c8B33, "GHO");
+        assertEq(a.reserves[5].maxHeadroom, 15_000_000, "$15M of GHO");
         for (uint256 i; i < a.reserves.length; ++i) {
             assertGt(a.reserves[i].maxHeadroom, 0, a.reserves[i].symbol);
             assertEq(a.reserves[i].alphaBps, 1000, "alpha 10%");
