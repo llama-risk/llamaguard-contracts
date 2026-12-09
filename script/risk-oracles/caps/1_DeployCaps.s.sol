@@ -15,13 +15,15 @@ import { CapsScript } from "./CapsScript.sol";
 /// @title DeployCaps
 /// @notice Step 1: deploys the caps stack on the Pool and AgentHub it runs on. Only constructors, no
 ///         configuration. Owners are set at construction where the contract takes one; the RiskOracle and the
-///         Router start with the deployer and are handed over at the end of step 2.
+///         Router start with the deployer and are handed over at the end of step 2. No risk parameter reaches a
+///         constructor, so this step reads only addresses and roles and runs while the parameters are `"TODO"`.
 ///
 ///           CAPS_DEPLOYMENT=<label> forge script script/risk-oracles/caps/1_DeployCaps.s.sol \
 ///             --rpc-url <rpc> --account <keystore> --sender "$ETH_FROM" [--broadcast --verify]
 contract DeployCaps is CapsScript {
     function run() external {
-        (string memory label, CapsConfig.Config memory config, CapsDeployment.Deployment memory deployment) = _context();
+        (string memory label, CapsConfig.Config memory config, CapsDeployment.Deployment memory deployment) =
+            _contractsContext();
         _save(label, deploy(config, deployment, broadcaster));
     }
 

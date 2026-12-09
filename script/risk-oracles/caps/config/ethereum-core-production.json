@@ -1,0 +1,52 @@
+{
+  "label": "ethereum-core-production",
+  "chainId": 1,
+  "shadow": false,
+  "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+  "agentHub": "0x95E3015c67EF62B866cC28ca5A9AB5017A55e336",
+  "configEngine": "0xEaFAeFa93c6aaBd5ab7E76F4c37Aebe9da1e8318",
+  "updateTypeSuffix": "_Core",
+  "riskOracleDescription": "LlamaGuard caps RiskOracle, Aave V3 Ethereum Core",
+  "roles": {
+    "deployer": "0x628016fbdfF8cfAC187c7cb454Ca901FC2fD2a51",
+    "agentHubOwner": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+    "agentAdmin": "0x2CFe3ec4d5a6811f4B8067F0DE7e47DfA938Aa30",
+    "shadowPoolOwner": "0x0000000000000000000000000000000000000000",
+    "riskOracleOwner": "0x1a0267E9E5929a5914Ae9DbBf23Bc07B14365471",
+    "routerOwner": "0x1a0267E9E5929a5914Ae9DbBf23Bc07B14365471",
+    "routerUpdater": "0x1a0267E9E5929a5914Ae9DbBf23Bc07B14365471",
+    "routerGuardian": "0x2CFe3ec4d5a6811f4B8067F0DE7e47DfA938Aa30",
+    "registryOwner": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+    "registryUpdater": "0x1a0267E9E5929a5914Ae9DbBf23Bc07B14365471",
+    "rvmOwner": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+    "riskCouncil": "0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8"
+  },
+  "agents": {
+    "expirationSeconds": "TODO",
+    "tauSeconds": "TODO"
+  },
+  "bounds": {
+    "alphaBpsLimit": "TODO",
+    "cutBandBpsLimit": "TODO",
+    "maxIncreaseBps": "TODO",
+    "cooldownSeconds": "TODO"
+  },
+  "defaults": {
+    "enabled": true,
+    "triggerBps": "TODO",
+    "marginBps": "TODO",
+    "minMarginTokens": "TODO"
+  },
+  "route": {
+    "forwarder": "0x0b93082D9b3C7C97fAcd250082899BAcf3af3885",
+    "workflowOwner": "0x73494691C9B28b91A0b4C9dF213c1893fddA3a3B",
+    "maxReportAgeSeconds": "TODO"
+  },
+  "assets": "ethereum-core-production",
+  "forwarder": {
+    "owner": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+    "caller": "0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8",
+    "maxRaiseBuffers": "TODO",
+    "minRaiseDelaySeconds": "TODO"
+  }
+}

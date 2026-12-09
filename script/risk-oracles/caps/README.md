@@ -35,8 +35,9 @@ forge script script/risk-oracles/caps/4_AddRoute.s.sol --sig "run(bytes32,bytes1
 
 ## Files
 
-- **Config.** Market, roles, agent timing, RVM bounds, registry defaults and the route. Any `"TODO"` stops the step
-  before it sends anything.
+- **Config.** Market, roles, agent timing, RVM bounds, registry defaults and the route. Any `"TODO"`, address or number,
+  stops the step that reads it before it sends anything. Step 1 reads only the market's addresses and the roles, so the
+  contracts can be deployed and verified while the risk parameters are still `"TODO"`.
 - **Asset values.** Per borrowable reserve: `maxCap` (`"current"` is the cap the stack sees when step 3 runs),
   `maxHeadroom` in whole tokens, `alphaBps`, `cutBandBps`. Reserves that are not borrowable go in `skip`. Step 3 reverts
   if a borrowable reserve is in neither list. Later changes go through llamaguard-ci with the same fields.
@@ -87,6 +88,16 @@ cast calldata 'addRoute(bytes32,address,address,bytes10,address,bytes4,address,u
 ```
 
 Workflow ids come from `cre workflow hash --public_key <workflowOwner>` with the production configs.
+
+## Production: Ethereum Core
+
+`config/ethereum-core-production.json` runs on the Core Pool and Aave's AgentHub (`MiscEthereum.AGENT_HUB`). Executor
+lvl 1 owns the AgentHub, RVM and registry. The admin Safe `0x1a02…5471` owns the RiskOracle and the Router and is their
+updater. The Protocol Guardian is agent admin and Router guardian, and the Risk Council is the Risk Steward's
+`0x47c7…0fA8`. The deployer is `0x6280…2a51`.
+
+The risk parameters and asset values are `"TODO"`, so step 1 runs now and steps 2 to 5 stop on the first `"TODO"`.
+`assets/ethereum-core-production.json` lists every reserve of the Pool.
 
 ## Shadow deployments
 
