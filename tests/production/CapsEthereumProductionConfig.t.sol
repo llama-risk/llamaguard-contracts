@@ -22,7 +22,9 @@ contract CapsEthereumProductionConfigTest is Test {
         assertEq(m.pool, 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2, "AaveV3Ethereum.POOL");
         assertEq(m.agentHub, 0x95E3015c67EF62B866cC28ca5A9AB5017A55e336, "MiscEthereum.AGENT_HUB");
         assertEq(m.configEngine, 0xEaFAeFa93c6aaBd5ab7E76F4c37Aebe9da1e8318, "AaveV3Ethereum.CONFIG_ENGINE");
-        assertEq(m.router, 0x1D85000D54ea1185C43E4f2b32833524d3cF3507, "the PT Router, reused");
+        assertEq(
+            m.router, 0x1D85000D54ea1185C43E4f2b32833524d3cF3507, "MiscEthereum.LLAMARISK_RISK_ORACLE_ROUTER, reused"
+        );
         assertEq(CapsConfig.borrowUpdateType(m), "BorrowCapUpdate_Core");
         assertEq(m.assets, "ethereum-core-production");
     }

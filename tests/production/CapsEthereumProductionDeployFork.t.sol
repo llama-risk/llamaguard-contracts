@@ -17,7 +17,7 @@ import { WireCaps } from "../../script/risk-oracles/caps/2_WireCaps.s.sol";
 ///         and `ETH_RPC_URL` set, and is skipped otherwise.
 contract CapsEthereumProductionDeployForkTest is Test {
     string internal constant LABEL = "ethereum-core-production";
-    /// @dev The PT Router on Ethereum Core, reused for the caps routes.
+    /// @dev MiscEthereum.LLAMARISK_RISK_ORACLE_ROUTER, the PT Router on Ethereum Core, reused for the caps routes.
     address internal constant PT_ROUTER = 0x1D85000D54ea1185C43E4f2b32833524d3cF3507;
 
     bool internal forked;
