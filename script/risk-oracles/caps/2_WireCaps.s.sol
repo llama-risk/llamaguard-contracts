@@ -80,20 +80,26 @@ contract WireCaps is CapsScript {
         );
     }
 
+    /// @dev Only what differs from the roles is set, so a reused Router that already has them gets no calls.
     function _wireRouter(CapsConfig.Roles memory roles, CapsDeployment.Deployment memory d) private {
-        address owner = Ownable(d.router).owner();
-        _call(
-            "Router: updater",
-            owner,
-            d.router,
-            abi.encodeCall(LlamaguardRiskOracleRouter.setUpdater, (roles.routerUpdater))
-        );
-        _call(
-            "Router: guardian",
-            owner,
-            d.router,
-            abi.encodeCall(LlamaguardRiskOracleRouter.setGuardian, (roles.routerGuardian))
-        );
+        LlamaguardRiskOracleRouter router = LlamaguardRiskOracleRouter(d.router);
+        address owner = router.owner();
+        if (router.updater() != roles.routerUpdater) {
+            _call(
+                "Router: updater",
+                owner,
+                d.router,
+                abi.encodeCall(LlamaguardRiskOracleRouter.setUpdater, (roles.routerUpdater))
+            );
+        }
+        if (router.guardian() != roles.routerGuardian) {
+            _call(
+                "Router: guardian",
+                owner,
+                d.router,
+                abi.encodeCall(LlamaguardRiskOracleRouter.setGuardian, (roles.routerGuardian))
+            );
+        }
     }
 
     function _registerAgents(CapsConfig.Config memory config, CapsDeployment.Deployment memory d, address hub) private {

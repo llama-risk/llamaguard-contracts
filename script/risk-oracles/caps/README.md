@@ -96,6 +96,10 @@ lvl 1 owns the AgentHub, RVM and registry. The admin Safe `0x1a02…5471` owns t
 updater. The Protocol Guardian is agent admin and Router guardian, and the Risk Council is the Risk Steward's
 `0x47c7…0fA8`. The deployer is `0x6280…2a51`.
 
+The config's `router` reuses the PT Router `0x1D85…3507`, which already has the admin Safe as owner and updater and the
+Protocol Guardian as guardian. Step 1 deploys no Router, step 2 only authorises it on the new RiskOracle, and the caps
+routes are added through llamaguard-ci.
+
 The risk parameters and asset values are `"TODO"`, so step 1 runs now and steps 2 to 5 stop on the first `"TODO"`.
 `assets/ethereum-core-production.json` lists every reserve of the Pool.
 

@@ -52,6 +52,7 @@ library CapsConfig {
         address pool; // the real Aave V3 Pool
         address agentHub; // production only
         address configEngine; // production only: the agents' agentContext
+        address router; // optional: a Router already on the chain to reuse; zero means step 1 deploys one
         string updateTypeSuffix; // e.g. "_Core"
         string riskOracleDescription;
         uint256 expirationSeconds; // AgentHub expirationPeriod of both agents
@@ -146,13 +147,14 @@ library CapsConfig {
         return string.concat(SUPPLY_UPDATE_TYPE_PREFIX, market.updateTypeSuffix);
     }
 
-    function _market(string memory json) private pure returns (Market memory m) {
+    function _market(string memory json) private view returns (Market memory m) {
         m.label = VM.parseJsonString(json, ".label");
         m.chainId = VM.parseJsonUint(json, ".chainId");
         m.shadow = VM.parseJsonBool(json, ".shadow");
         m.pool = _address(json, ".pool");
         m.agentHub = _address(json, ".agentHub");
         m.configEngine = _address(json, ".configEngine");
+        if (VM.keyExistsJson(json, ".router")) m.router = _address(json, ".router");
         m.updateTypeSuffix = VM.parseJsonString(json, ".updateTypeSuffix");
         m.riskOracleDescription = VM.parseJsonString(json, ".riskOracleDescription");
         m.assets = VM.parseJsonString(json, ".assets");

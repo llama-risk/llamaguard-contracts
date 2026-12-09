@@ -17,6 +17,7 @@ import { CapsScript } from "./CapsScript.sol";
 ///         configuration. Owners are set at construction where the contract takes one; the RiskOracle and the
 ///         Router start with the deployer and are handed over at the end of step 2. No risk parameter reaches a
 ///         constructor, so this step reads only addresses and roles and runs while the parameters are `"TODO"`.
+///         With `router` set in the config, the existing Router is reused and no Router is deployed.
 ///
 ///           CAPS_DEPLOYMENT=<label> forge script script/risk-oracles/caps/1_DeployCaps.s.sol \
 ///             --rpc-url <rpc> --account <keystore> --sender "$ETH_FROM" [--broadcast --verify]
@@ -44,7 +45,8 @@ contract DeployCaps is CapsScript {
 
         _begin(sender);
         deployment.riskOracle = address(new RiskOracle(market.riskOracleDescription, new address[](0), new string[](0)));
-        deployment.router = address(new LlamaguardRiskOracleRouter(sender));
+        deployment.router =
+            market.router != address(0) ? market.router : address(new LlamaguardRiskOracleRouter(sender));
         deployment.registry = address(new CapsParameterRegistry(roles.registryOwner, roles.registryUpdater));
         CapsRangeValidationModuleV3 rvm = new CapsRangeValidationModuleV3(
             roles.rvmOwner,
