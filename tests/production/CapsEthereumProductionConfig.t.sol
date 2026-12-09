@@ -59,7 +59,10 @@ contract CapsEthereumProductionConfigTest is Test {
         string memory json = vm.readFile(string.concat(CapsConfig.DIR, "assets/", LABEL, ".json"));
         uint256 count;
         while (vm.keyExistsJson(json, string.concat(".reserves[", vm.toString(count), "]"))) ++count;
-        assertEq(count, 68, "every reserve of the Pool");
+        assertEq(count, 67, "every reserve of the Pool except GHO");
+        assertEq(
+            vm.parseJsonAddress(json, ".skip[0].asset"), 0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f, "GHO is excluded"
+        );
         assertEq(vm.parseJsonAddress(json, ".reserves[0].asset"), 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2, "WETH");
 
         vm.expectRevert(bytes("CapsConfig: .reserves[0].maxCap is TODO"));

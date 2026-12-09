@@ -162,14 +162,6 @@
       "cutBandBps": "TODO"
     },
     {
-      "symbol": "GHO",
-      "asset": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
-      "maxCap": "TODO",
-      "maxHeadroom": "TODO",
-      "alphaBps": "TODO",
-      "cutBandBps": "TODO"
-    },
-    {
       "symbol": "RPL",
       "asset": "0xD33526068D116cE69F19A9ee46F0bd304F21A51f",
       "maxCap": "TODO",
@@ -546,5 +538,11 @@
       "cutBandBps": "TODO"
     }
   ],
-  "skip": []
+  "skip": [
+    {
+      "symbol": "GHO",
+      "asset": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
+      "reason": "Excluded on Core: supply cap of 1 bounds its borrow cap, and the GHO Steward manages it"
+    }
+  ]
 }
