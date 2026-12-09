@@ -1,0 +1,8 @@
+[
+  {
+    "id": "0b9c6cb49094d1e4de22625b129f6492463afb170caa0704829b950efe6d6c69",
+    "check": "reentrancy-balance",
+    "impact": "High",
+    "description": "Reentrancy in CapsBorrowForwarder._borrowFor(address,uint256,address) (src/caps-oracle/CapsBorrowForwarder.sol#195-205):\n\tExternal call allowing reentrancy:\n\t- IPool(POOL).borrow(asset,amount,VARIABLE_RATE_MODE,0,onBehalfOf) (src/caps-oracle/CapsBorrowForwarder.sol#199)\n\tBalance read before the call:\n\t- balanceBefore = IERC20(asset).balanceOf(address(this)) (src/caps-oracle/CapsBorrowForwarder.sol#198)\n\tPossible stale balance used after the call in a condition:\n\t- balanceAfter != balanceBefore (src/caps-oracle/CapsBorrowForwarder.sol#202)\n\t\t- stale variable `balanceBefore`\n"
+  }
+]
