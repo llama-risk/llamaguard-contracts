@@ -100,8 +100,9 @@ The config's `router` reuses the PT Router `0x1D85…3507` (`MiscEthereum.LLAMAR
 has the admin Safe as owner and updater and the Protocol Guardian as guardian. Step 1 deploys no Router, step 2 only
 authorises it on the new RiskOracle, and the caps routes are added through llamaguard-ci.
 
-The risk parameters and asset values are `"TODO"`, so step 1 runs now and steps 2 to 5 stop on the first `"TODO"`.
-`assets/ethereum-core-production.json` lists every reserve of the Pool.
+The parameters are Arbitrum Core's. Only the values that come from L_max are `"TODO"`: each reserve's `maxHeadroom` and
+the forwarder's `maxRaiseBuffers`, so steps 2, 3 and 5 stop on the first `"TODO"`. `assets/ethereum-core-production.json`
+lists every reserve of the Pool except GHO.
 
 ## Shadow deployments
 

@@ -23,31 +23,31 @@
     "riskCouncil": "0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8"
   },
   "agents": {
-    "expirationSeconds": "TODO",
-    "tauSeconds": "TODO"
+    "expirationSeconds": 60,
+    "tauSeconds": 1800
   },
   "bounds": {
-    "alphaBpsLimit": "TODO",
-    "cutBandBpsLimit": "TODO",
-    "maxIncreaseBps": "TODO",
-    "cooldownSeconds": "TODO"
+    "alphaBpsLimit": 2000,
+    "cutBandBpsLimit": 2000,
+    "maxIncreaseBps": 5000,
+    "cooldownSeconds": 86400
   },
   "defaults": {
     "enabled": true,
-    "triggerBps": "TODO",
-    "marginBps": "TODO",
-    "minMarginTokens": "TODO"
+    "triggerBps": 2000,
+    "marginBps": 100,
+    "minMarginTokens": "1"
   },
   "route": {
     "forwarder": "0x0b93082D9b3C7C97fAcd250082899BAcf3af3885",
     "workflowOwner": "0x73494691C9B28b91A0b4C9dF213c1893fddA3a3B",
-    "maxReportAgeSeconds": "TODO"
+    "maxReportAgeSeconds": 360
   },
   "assets": "ethereum-core-production",
   "forwarder": {
     "owner": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
     "caller": "0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8",
     "maxRaiseBuffers": "TODO",
-    "minRaiseDelaySeconds": "TODO"
+    "minRaiseDelaySeconds": "129600"
   }
 }

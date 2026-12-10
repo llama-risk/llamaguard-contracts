@@ -4,8 +4,9 @@ pragma solidity 0.8.27;
 import { Test } from "forge-std/Test.sol";
 import { CapsConfig } from "../../script/risk-oracles/caps/CapsConfig.sol";
 
-/// @notice The Ethereum Core production config: the contracts' inputs are filled in, the risk parameters are still
-///         `"TODO"`, and every step that reads them reverts on the first one.
+/// @notice The Ethereum Core production config: the parameters are Arbitrum Core's, and only the values that come from
+///         L_max (each reserve's maxHeadroom and the forwarder's maxRaiseBuffers) are still `"TODO"`, so the steps that
+///         read them revert on the first one.
 contract CapsEthereumProductionConfigTest is Test {
     string internal constant LABEL = "ethereum-core-production";
 
@@ -47,15 +48,28 @@ contract CapsEthereumProductionConfigTest is Test {
         assertEq(r.shadowPoolOwner, address(0));
     }
 
-    /// @dev Steps 2 to 5 load the parameters, so none of them can run before the values are set.
-    function test_ethereum_parametersAreTodo() public {
-        vm.expectRevert(bytes("CapsConfig: .agents.expirationSeconds is TODO"));
-        this.load();
-        vm.expectRevert(bytes("CapsConfig: .agents.expirationSeconds is TODO"));
-        this.loadMarket();
+    /// @dev Same agent timing, RVM bounds and registry defaults as Arbitrum Core.
+    function test_ethereum_parametersMatchArbitrum() public view {
+        CapsConfig.Market memory m = CapsConfig.loadMarket(LABEL);
+        CapsConfig.Market memory arbitrum = CapsConfig.loadMarket("arbitrum-core-production");
+        assertEq(m.expirationSeconds, 60);
+        assertEq(m.tauSeconds, 1800);
+        assertEq(m.expirationSeconds, arbitrum.expirationSeconds);
+        assertEq(m.tauSeconds, arbitrum.tauSeconds);
+        assertEq(abi.encode(m.bounds), abi.encode(arbitrum.bounds), "bounds");
+        assertEq(abi.encode(m.defaults), abi.encode(arbitrum.defaults), "defaults");
     }
 
-    function test_ethereum_assetsAreTodo() public {
+    /// @dev Steps 2 and 3 load the assets, so neither can run before maxHeadroom is set.
+    function test_ethereum_headroomIsTodo() public {
+        vm.expectRevert(bytes("CapsConfig: .reserves[0].maxHeadroom is TODO"));
+        this.load();
+        vm.expectRevert(bytes("CapsConfig: .reserves[0].maxHeadroom is TODO"));
+        this.loadAssets();
+    }
+
+    /// @dev Alpha and cut band of 10% on every reserve, and the live cap as maxCap except where the cap is 0 (no cap).
+    function test_ethereum_assets() public view {
         string memory json = vm.readFile(string.concat(CapsConfig.DIR, "assets/", LABEL, ".json"));
         uint256 count;
         while (vm.keyExistsJson(json, string.concat(".reserves[", vm.toString(count), "]"))) ++count;
@@ -65,11 +79,21 @@ contract CapsEthereumProductionConfigTest is Test {
         );
         assertEq(vm.parseJsonAddress(json, ".reserves[0].asset"), 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2, "WETH");
 
-        vm.expectRevert(bytes("CapsConfig: .reserves[0].maxCap is TODO"));
-        this.loadAssets();
+        uint256 noCap;
+        for (uint256 i; i < count; ++i) {
+            string memory key = string.concat(".reserves[", vm.toString(i), "]");
+            assertEq(vm.parseJsonUint(json, string.concat(key, ".alphaBps")), 1000);
+            assertEq(vm.parseJsonUint(json, string.concat(key, ".cutBandBps")), 1000);
+            string memory maxCap = vm.parseJsonString(json, string.concat(key, ".maxCap"));
+            if (keccak256(bytes(maxCap)) != keccak256("current")) {
+                assertEq(maxCap, "1");
+                ++noCap;
+            }
+        }
+        assertEq(noCap, 3, "AAVE, sUSDe and tETH");
     }
 
-    function test_ethereum_route() public {
+    function test_ethereum_route() public view {
         string memory json = vm.readFile(string.concat(CapsConfig.DIR, "config/", LABEL, ".json"));
         assertEq(
             vm.parseJsonAddress(json, ".route.forwarder"),
@@ -81,14 +105,14 @@ contract CapsEthereumProductionConfigTest is Test {
             0x73494691C9B28b91A0b4C9dF213c1893fddA3a3B,
             "Aave CRE workflow owner"
         );
-        vm.expectRevert(bytes("CapsConfig: .route.maxReportAgeSeconds is TODO"));
-        this.loadRoute();
+        assertEq(CapsConfig.loadRoute(LABEL).maxReportAgeSeconds, 360);
     }
 
     function test_ethereum_forwarder() public {
         string memory json = vm.readFile(string.concat(CapsConfig.DIR, "config/", LABEL, ".json"));
         assertEq(vm.parseJsonAddress(json, ".forwarder.owner"), EXECUTOR, "same owner as the AgentHub");
         assertEq(vm.parseJsonAddress(json, ".forwarder.caller"), RISK_COUNCIL);
+        assertEq(vm.parseJsonUint(json, ".forwarder.minRaiseDelaySeconds"), 129_600, "36h, as on Arbitrum");
         vm.expectRevert(bytes("CapsConfig: .forwarder.maxRaiseBuffers is TODO"));
         this.loadForwarder();
     }
@@ -97,16 +121,8 @@ contract CapsEthereumProductionConfigTest is Test {
         return CapsConfig.load(LABEL);
     }
 
-    function loadMarket() external view returns (CapsConfig.Market memory) {
-        return CapsConfig.loadMarket(LABEL);
-    }
-
     function loadAssets() external view returns (CapsConfig.Assets memory) {
         return CapsConfig.loadAssets(LABEL);
-    }
-
-    function loadRoute() external view returns (CapsConfig.Route memory) {
-        return CapsConfig.loadRoute(LABEL);
     }
 
     function loadForwarder() external view returns (CapsConfig.Forwarder memory) {
