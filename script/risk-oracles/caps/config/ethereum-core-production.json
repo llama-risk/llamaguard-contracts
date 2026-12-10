@@ -47,7 +47,7 @@
   "forwarder": {
     "owner": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
     "caller": "0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8",
-    "maxRaiseBuffers": "TODO",
+    "maxRaiseBuffers": "12",
     "minRaiseDelaySeconds": "129600"
   }
 }

@@ -1,11 +1,11 @@
 {
-  "source": "Arbitrum Core production parameters: alpha 10%, delta 10%. maxCap is the borrow cap when step 3 runs, and 1 for AAVE, sUSDe and tETH, whose cap is 0 (no cap), read 2026-12-10. maxHeadroom is TODO until L_max is set (L_max in tokens at Aave oracle prices). Every reserve of the Aave V3 Ethereum Core Pool is listed, in getReservesList order, read 2026-12-09",
+  "source": "Arbitrum Core production parameters: alpha 10%, delta 10%, L_max $15M in tokens at Aave oracle prices (Ethereum block 26,600,644, 2026-12-10, rounded down). maxCap is the borrow cap when step 3 runs, and 1 for AAVE, sUSDe and tETH, whose cap is 0 (no cap). Every reserve of the Aave V3 Ethereum Core Pool is listed, in getReservesList order, read 2026-12-09",
   "reserves": [
     {
       "symbol": "WETH",
       "asset": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "10248",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -13,7 +13,7 @@
       "symbol": "wstETH",
       "asset": "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "8188",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -21,7 +21,7 @@
       "symbol": "WBTC",
       "asset": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "312",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -29,7 +29,7 @@
       "symbol": "USDC",
       "asset": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15001040",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -37,7 +37,7 @@
       "symbol": "DAI",
       "asset": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15006572",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -45,7 +45,7 @@
       "symbol": "LINK",
       "asset": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "2052854",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -53,7 +53,7 @@
       "symbol": "AAVE",
       "asset": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
       "maxCap": "1",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "159757",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -61,7 +61,7 @@
       "symbol": "cbETH",
       "asset": "0xBe9895146f7AF43049ca1c1AE358B0541Ea49704",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "8941",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -69,7 +69,7 @@
       "symbol": "USDT",
       "asset": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -77,7 +77,7 @@
       "symbol": "rETH",
       "asset": "0xae78736Cd615f374D3085123A210448E74Fc6393",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "8704",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -85,7 +85,7 @@
       "symbol": "LUSD",
       "asset": "0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15000000",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -93,7 +93,7 @@
       "symbol": "CRV",
       "asset": "0xD533a949740bb3306d119CC777fa900bA034cd52",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "114550493",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -101,7 +101,7 @@
       "symbol": "MKR",
       "asset": "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15714",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -109,7 +109,7 @@
       "symbol": "SNX",
       "asset": "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "126879347",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -117,7 +117,7 @@
       "symbol": "BAL",
       "asset": "0xba100000625a3754423978a60c9317c58a424e3D",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "112191473",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -125,7 +125,7 @@
       "symbol": "UNI",
       "asset": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "3898782",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -133,7 +133,7 @@
       "symbol": "LDO",
       "asset": "0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "78392231",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -141,7 +141,7 @@
       "symbol": "ENS",
       "asset": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "5271712",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -149,7 +149,7 @@
       "symbol": "1INCH",
       "asset": "0x111111111117dC0aa78b770fA6A738034120C302",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "306537275",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -157,7 +157,7 @@
       "symbol": "FRAX",
       "asset": "0x853d955aCEf822Db058eb8505911ED77F175b99e",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15000000",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -165,7 +165,7 @@
       "symbol": "RPL",
       "asset": "0xD33526068D116cE69F19A9ee46F0bd304F21A51f",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "8651516",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -173,7 +173,7 @@
       "symbol": "sDAI",
       "asset": "0x83F20F44975D03b1b09e64809B757c47f942BEeA",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "12674226",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -181,7 +181,7 @@
       "symbol": "STG",
       "asset": "0xAf5191B0De278C7286d6C7CC6ab6BB8A73bA2Cd6",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "54864667",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -189,7 +189,7 @@
       "symbol": "KNC",
       "asset": "0xdeFA4e8a7bcBA345F687a2f1456F5Edd9CE97202",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "107142857",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -197,7 +197,7 @@
       "symbol": "FXS",
       "asset": "0x3432B6A60D23Ca0dFCa7761B7ab56459D9C964D0",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "42111173",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -205,7 +205,7 @@
       "symbol": "crvUSD",
       "asset": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15026193",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -213,7 +213,7 @@
       "symbol": "PYUSD",
       "asset": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "14996295",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -221,7 +221,7 @@
       "symbol": "weETH",
       "asset": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "9230",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -229,7 +229,7 @@
       "symbol": "osETH",
       "asset": "0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "9448",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -237,7 +237,7 @@
       "symbol": "USDe",
       "asset": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -245,7 +245,7 @@
       "symbol": "ETHx",
       "asset": "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "9289",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -253,7 +253,7 @@
       "symbol": "sUSDe",
       "asset": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
       "maxCap": "1",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "11885813",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -261,7 +261,7 @@
       "symbol": "tBTC",
       "asset": "0x18084fbA666a33d37592fA2633fD49a74DD93a88",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "312",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -269,7 +269,7 @@
       "symbol": "cbBTC",
       "asset": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "312",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -277,7 +277,7 @@
       "symbol": "USDS",
       "asset": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15001058",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -285,7 +285,7 @@
       "symbol": "rsETH",
       "asset": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "9434",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -293,7 +293,7 @@
       "symbol": "LBTC",
       "asset": "0x8236a87084f8B84306f72007F36F2618A5634494",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "310",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -301,7 +301,7 @@
       "symbol": "eBTC",
       "asset": "0x657e8C867D8B37dCC18fA4Caead9C45EB088C642",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "311",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -309,7 +309,7 @@
       "symbol": "RLUSD",
       "asset": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "14999895",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -317,7 +317,7 @@
       "symbol": "PT-eUSDE-29MAY2025",
       "asset": "0x50D2C7992b802Eef16c04FeADAB310f31866a545",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -325,7 +325,7 @@
       "symbol": "PT-sUSDE-31JUL2025",
       "asset": "0x3b3fB9C57858EF816833dC91565EFcd85D96f634",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -333,7 +333,7 @@
       "symbol": "USDtb",
       "asset": "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15000000",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -341,7 +341,7 @@
       "symbol": "PT-USDe-31JUL2025",
       "asset": "0x917459337CaAC939D41d7493B3999f571D20D667",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -349,7 +349,7 @@
       "symbol": "PT-eUSDE-14AUG2025",
       "asset": "0x14Bdc3A3AE09f5518b923b69489CBcAfB238e617",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -357,7 +357,7 @@
       "symbol": "eUSDe",
       "asset": "0x90D2af7d622ca3141efA4d8f1F24d86E5974Cc8F",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -365,7 +365,7 @@
       "symbol": "FBTC",
       "asset": "0xC96dE26018A54D51c097160568752c4E3BD6C364",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "312",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -373,7 +373,7 @@
       "symbol": "EURC",
       "asset": "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "13900979",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -381,7 +381,7 @@
       "symbol": "PT-sUSDE-25SEP2025",
       "asset": "0x9F56094C450763769BA0EA9Fe2876070c0fD5F77",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -389,7 +389,7 @@
       "symbol": "PT-USDe-25SEP2025",
       "asset": "0xBC6736d346a5eBC0dEbc997397912CD9b8FAe10a",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -397,7 +397,7 @@
       "symbol": "tETH",
       "asset": "0xD11c452fc99cF405034ee446803b6F6c1F6d5ED8",
       "maxCap": "1",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "8120",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -405,7 +405,7 @@
       "symbol": "ezETH",
       "asset": "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "9391",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -413,7 +413,7 @@
       "symbol": "XAUt",
       "asset": "0x68749665FF8D2d112Fa859AA293F07A622782F38",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "3988",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -421,7 +421,7 @@
       "symbol": "PT-sUSDE-27NOV2025",
       "asset": "0xe6A934089BBEe34F832060CE98848359883749B3",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -429,7 +429,7 @@
       "symbol": "PT-USDe-27NOV2025",
       "asset": "0x62C6E813b9589C3631Ba0Cdb013acdB8544038B7",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -437,7 +437,7 @@
       "symbol": "PT-USDe-5FEB2026",
       "asset": "0x1F84a51296691320478c98b8d77f2Bbd17D34350",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -445,7 +445,7 @@
       "symbol": "PT-sUSDE-5FEB2026",
       "asset": "0xE8483517077afa11A9B07f849cee2552f040d7b2",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -453,7 +453,7 @@
       "symbol": "mUSD",
       "asset": "0xacA92E438df0B2401fF60dA7E4337B687a2435DA",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15000000",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -461,7 +461,7 @@
       "symbol": "syrupUSDT",
       "asset": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "12976014",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -469,7 +469,7 @@
       "symbol": "USDG",
       "asset": "0xe343167631d89B6Ffc58B88d6b7fB0228795491D",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15000000",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -477,7 +477,7 @@
       "symbol": "PT-USDe-7MAY2026",
       "asset": "0xAeBf0Bb9f57E89260d57f31AF34eB58657d96Ce0",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -485,7 +485,7 @@
       "symbol": "PT-sUSDE-7MAY2026",
       "asset": "0x3de0ff76E8b528C092d47b9DaC775931cef80F49",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -493,7 +493,7 @@
       "symbol": "PT-srUSDe-2APR2026",
       "asset": "0x9Bf45ab47747F4B4dD09B3C2c73953484b4eB375",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -501,7 +501,7 @@
       "symbol": "BTC.b",
       "asset": "0xB0F70C0bD6FD87dbEb7C10dC692a2a6106817072",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "312",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -509,7 +509,7 @@
       "symbol": "PT-srUSDe-25JUN2026",
       "asset": "0x619D75E3b790eBC21c289f2805Bb7177A7D732E2",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -517,7 +517,7 @@
       "symbol": "PT-USDG-28MAY2026",
       "asset": "0x9db38D74a0D29380899aD354121DfB521aDb0548",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15000000",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -525,7 +525,7 @@
       "symbol": "PT-srUSDe-22OCT2026",
       "asset": "0x59bC9FaE5D62B19d4f8d07D758047aCb9EE19d34",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "15008404",
       "alphaBps": 1000,
       "cutBandBps": 1000
     },
@@ -533,7 +533,7 @@
       "symbol": "cirBTC",
       "asset": "0x72DFB2E44f59C5AD2bAFE84314E5b99a7cd5075E",
       "maxCap": "current",
-      "maxHeadroom": "TODO",
+      "maxHeadroom": "312",
       "alphaBps": 1000,
       "cutBandBps": 1000
     }

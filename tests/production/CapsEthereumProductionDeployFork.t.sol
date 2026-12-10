@@ -6,15 +6,14 @@ import { RiskOracle } from "aave-v3-risk-stewards/contracts/dependencies/RiskOra
 import { LlamaguardRiskOracleRouter } from "../../src/LlamaguardRiskOracleRouter.sol";
 import { CapsRangeValidationModuleV3 } from "../../src/caps-oracle/CapsRangeValidationModuleV3.sol";
 import { CapsParameterRegistry } from "../../src/caps-oracle/CapsParameterRegistry.sol";
-import { ICapsRangeValidationModule as IRvm } from "../../src/caps-oracle/interfaces/ICapsRangeValidationModule.sol";
 import { CapsConfig } from "../../script/risk-oracles/caps/CapsConfig.sol";
 import { CapsDeployment } from "../../script/risk-oracles/caps/CapsDeployment.sol";
 import { DeployCaps } from "../../script/risk-oracles/caps/1_DeployCaps.s.sol";
 import { WireCaps } from "../../script/risk-oracles/caps/2_WireCaps.s.sol";
 
-/// @notice Steps 1 and 2 on an Ethereum fork with the committed production config. Step 1 runs with the risk
-///         parameters still `"TODO"`; step 2 gets example values in their place. Runs with `FOUNDRY_PROFILE=fork`
-///         and `ETH_RPC_URL` set, and is skipped otherwise.
+/// @notice Steps 1 and 2 on an Ethereum fork with the committed production config. Step 1 reads only the contracts'
+///         inputs; step 2 reads the whole config. Runs with `FOUNDRY_PROFILE=fork` and `ETH_RPC_URL` set, and is
+///         skipped otherwise.
 contract CapsEthereumProductionDeployForkTest is Test {
     string internal constant LABEL = "ethereum-core-production";
     /// @dev MiscEthereum.LLAMARISK_RISK_ORACLE_ROUTER, the PT Router on Ethereum Core, reused for the caps routes.
@@ -31,7 +30,7 @@ contract CapsEthereumProductionDeployForkTest is Test {
         forked = true;
     }
 
-    function test_deployCaps_withTodoParameters() public {
+    function test_deployCaps_withContractsOnly() public {
         vm.skip(!forked);
         CapsConfig.Config memory config = CapsConfig.loadContracts(LABEL);
         CapsDeployment.Deployment memory empty;
@@ -59,15 +58,7 @@ contract CapsEthereumProductionDeployForkTest is Test {
     ///      printed for the AIP and the admin Safe.
     function test_wireCaps_reusesThePtRouter() public {
         vm.skip(!forked);
-        CapsConfig.Config memory config = CapsConfig.loadContracts(LABEL);
-        config.market.expirationSeconds = 60;
-        config.market.tauSeconds = 30 minutes;
-        config.market.bounds =
-            IRvm.Bounds({ alphaBpsLimit: 2000, cutBandBpsLimit: 2000, maxIncreaseBps: 5000, cooldown: 1 days });
-        config.market.defaults.enabled = true;
-        config.market.defaults.triggerBps = 2000;
-        config.market.defaults.marginBps = 100;
-        config.market.defaults.minMarginTokens = 1;
+        CapsConfig.Config memory config = CapsConfig.load(LABEL);
         LlamaguardRiskOracleRouter router = LlamaguardRiskOracleRouter(PT_ROUTER);
         assertEq(router.owner(), config.roles.routerOwner);
         assertEq(router.updater(), config.roles.routerUpdater);

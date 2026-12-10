@@ -4,9 +4,8 @@ pragma solidity 0.8.27;
 import { Test } from "forge-std/Test.sol";
 import { CapsConfig } from "../../script/risk-oracles/caps/CapsConfig.sol";
 
-/// @notice The Ethereum Core production config: the parameters are Arbitrum Core's, and only the values that come from
-///         L_max (each reserve's maxHeadroom and the forwarder's maxRaiseBuffers) are still `"TODO"`, so the steps that
-///         read them revert on the first one.
+/// @notice The Ethereum Core production config: the parameters are Arbitrum Core's, with L_max ($15M) in tokens at
+///         Ethereum oracle prices, and every step can load it.
 contract CapsEthereumProductionConfigTest is Test {
     string internal constant LABEL = "ethereum-core-production";
 
@@ -60,12 +59,14 @@ contract CapsEthereumProductionConfigTest is Test {
         assertEq(abi.encode(m.defaults), abi.encode(arbitrum.defaults), "defaults");
     }
 
-    /// @dev Steps 2 and 3 load the assets, so neither can run before maxHeadroom is set.
-    function test_ethereum_headroomIsTodo() public {
-        vm.expectRevert(bytes("CapsConfig: .reserves[0].maxHeadroom is TODO"));
-        this.load();
-        vm.expectRevert(bytes("CapsConfig: .reserves[0].maxHeadroom is TODO"));
-        this.loadAssets();
+    /// @dev Steps 2 and 3 load the whole config. WETH's buffer ceiling is $15M at $1,463.60.
+    function test_ethereum_loads() public view {
+        CapsConfig.Config memory config = CapsConfig.load(LABEL);
+        assertEq(config.assets.reserves.length, 67);
+        assertEq(config.assets.reserves[0].maxHeadroom, 10_248, "WETH");
+        for (uint256 i; i < config.assets.reserves.length; ++i) {
+            assertGt(config.assets.reserves[i].maxHeadroom, 0, config.assets.reserves[i].symbol);
+        }
     }
 
     /// @dev Alpha and cut band of 10% on every reserve, and the live cap as maxCap except where the cap is 0 (no cap).
@@ -108,24 +109,15 @@ contract CapsEthereumProductionConfigTest is Test {
         assertEq(CapsConfig.loadRoute(LABEL).maxReportAgeSeconds, 360);
     }
 
-    function test_ethereum_forwarder() public {
+    function test_ethereum_forwarder() public view {
         string memory json = vm.readFile(string.concat(CapsConfig.DIR, "config/", LABEL, ".json"));
         assertEq(vm.parseJsonAddress(json, ".forwarder.owner"), EXECUTOR, "same owner as the AgentHub");
         assertEq(vm.parseJsonAddress(json, ".forwarder.caller"), RISK_COUNCIL);
-        assertEq(vm.parseJsonUint(json, ".forwarder.minRaiseDelaySeconds"), 129_600, "36h, as on Arbitrum");
-        vm.expectRevert(bytes("CapsConfig: .forwarder.maxRaiseBuffers is TODO"));
-        this.loadForwarder();
-    }
-
-    function load() external view returns (CapsConfig.Config memory) {
-        return CapsConfig.load(LABEL);
-    }
-
-    function loadAssets() external view returns (CapsConfig.Assets memory) {
-        return CapsConfig.loadAssets(LABEL);
-    }
-
-    function loadForwarder() external view returns (CapsConfig.Forwarder memory) {
-        return CapsConfig.loadForwarder(LABEL);
+        CapsConfig.Forwarder memory f = CapsConfig.loadForwarder(LABEL);
+        CapsConfig.Forwarder memory arbitrum = CapsConfig.loadForwarder("arbitrum-core-production");
+        assertEq(f.maxRaiseBuffers, 12);
+        assertEq(f.minRaiseDelay, 36 hours);
+        assertEq(f.maxRaiseBuffers, arbitrum.maxRaiseBuffers);
+        assertEq(f.minRaiseDelay, arbitrum.minRaiseDelay);
     }
 }
