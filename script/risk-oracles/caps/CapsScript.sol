@@ -33,9 +33,32 @@ abstract contract CapsScript is BaseScript {
     {
         label = vm.envString("CAPS_DEPLOYMENT");
         config = CapsConfig.load(label);
+        deployment = _checked(label, config);
+    }
+
+    /// @dev Like `_context`, with only what deploying the contracts needs (`CapsConfig.loadContracts`): the risk
+    ///      parameters and asset values may still be `"TODO"`.
+    function _contractsContext()
+        internal
+        view
+        returns (string memory label, CapsConfig.Config memory config, CapsDeployment.Deployment memory deployment)
+    {
+        label = vm.envString("CAPS_DEPLOYMENT");
+        config = CapsConfig.loadContracts(label);
+        deployment = _checked(label, config);
+    }
+
+    function _checked(
+        string memory label,
+        CapsConfig.Config memory config
+    )
+        private
+        view
+        returns (CapsDeployment.Deployment memory)
+    {
         require(block.chainid == config.market.chainId, "CapsScript: wrong chain");
         require(broadcaster == config.roles.deployer, "CapsScript: broadcaster is not the configured deployer");
-        deployment = CapsDeployment.read(label);
+        return CapsDeployment.read(label);
     }
 
     /// @dev Starts sending as `sender`.

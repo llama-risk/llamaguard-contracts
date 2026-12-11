@@ -9,8 +9,9 @@ import { ICapsRangeValidationModule as IRvm } from "../../../src/caps-oracle/int
 /// @notice Loads one caps deployment from `config/<label>.json` and the asset values file it names, from
 ///         `assets/<name>.json`, both under `script/risk-oracles/caps/`.
 /// @dev Every key is read on its own (`vm.parseJson*` per key), so the JSON key order does not matter. Addresses
-///      are strings: `"TODO"` reverts with the key's name, so an unfilled deployment can never broadcast.
-///      Token amounts are base-10 strings.
+///      and numbers may be `"TODO"`, which reverts with the key's name, so an unfilled value never reaches a
+///      broadcast. Step 1 reads only addresses and roles (`loadContracts`), so the contracts can be deployed while
+///      the risk parameters are still `"TODO"`. Token amounts are base-10 strings.
 library CapsConfig {
     Vm private constant VM = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
 
@@ -51,6 +52,7 @@ library CapsConfig {
         address pool; // the real Aave V3 Pool
         address agentHub; // production only
         address configEngine; // production only: the agents' agentContext
+        address router; // optional: a Router already on the chain to reuse; zero means step 1 deploys one
         string updateTypeSuffix; // e.g. "_Core"
         string riskOracleDescription;
         uint256 expirationSeconds; // AgentHub expirationPeriod of both agents
@@ -94,13 +96,25 @@ library CapsConfig {
     function load(string memory label) internal view returns (Config memory config) {
         string memory json = VM.readFile(string.concat(DIR, "config/", label, ".json"));
         config.market = _market(json);
+        _parameters(json, config.market);
         config.roles = _roles(json);
         config.assets = loadAssets(config.market.assets);
     }
 
+    /// @notice What step 1 needs: the market's addresses and names, and the roles. The parameters (agent timing,
+    ///         RVM bounds, registry defaults) and the asset values are left at zero and not read, so they can stay
+    ///         `"TODO"` while the contracts are deployed and verified.
+    function loadContracts(string memory label) internal view returns (Config memory config) {
+        string memory json = VM.readFile(string.concat(DIR, "config/", label, ".json"));
+        config.market = _market(json);
+        config.roles = _roles(json);
+    }
+
     /// @notice Everything but the roles, for a fork test that brings its own principals.
-    function loadMarket(string memory label) internal view returns (Market memory) {
-        return _market(VM.readFile(string.concat(DIR, "config/", label, ".json")));
+    function loadMarket(string memory label) internal view returns (Market memory market) {
+        string memory json = VM.readFile(string.concat(DIR, "config/", label, ".json"));
+        market = _market(json);
+        _parameters(json, market);
     }
 
     function loadAssets(string memory name) internal view returns (Assets memory assets) {
@@ -112,12 +126,11 @@ library CapsConfig {
             Reserve memory r = assets.reserves[i];
             r.symbol = VM.parseJsonString(json, string.concat(key, ".symbol"));
             r.asset = _address(json, string.concat(key, ".asset"));
-            string memory maxCap = VM.parseJsonString(json, string.concat(key, ".maxCap"));
-            r.currentCap = _eq(maxCap, CURRENT_CAP);
-            if (!r.currentCap) r.maxCap = uint64(VM.parseUint(maxCap));
-            r.maxHeadroom = uint64(VM.parseUint(VM.parseJsonString(json, string.concat(key, ".maxHeadroom"))));
-            r.alphaBps = uint16(VM.parseJsonUint(json, string.concat(key, ".alphaBps")));
-            r.cutBandBps = uint16(VM.parseJsonUint(json, string.concat(key, ".cutBandBps")));
+            r.currentCap = _eq(VM.parseJsonString(json, string.concat(key, ".maxCap")), CURRENT_CAP);
+            if (!r.currentCap) r.maxCap = uint64(_uint(json, string.concat(key, ".maxCap")));
+            r.maxHeadroom = uint64(_uint(json, string.concat(key, ".maxHeadroom")));
+            r.alphaBps = uint16(_uint(json, string.concat(key, ".alphaBps")));
+            r.cutBandBps = uint16(_uint(json, string.concat(key, ".cutBandBps")));
         }
         count = _length(json, ".skip");
         assets.skip = new address[](count);
@@ -134,30 +147,35 @@ library CapsConfig {
         return string.concat(SUPPLY_UPDATE_TYPE_PREFIX, market.updateTypeSuffix);
     }
 
-    function _market(string memory json) private pure returns (Market memory m) {
+    function _market(string memory json) private view returns (Market memory m) {
         m.label = VM.parseJsonString(json, ".label");
         m.chainId = VM.parseJsonUint(json, ".chainId");
         m.shadow = VM.parseJsonBool(json, ".shadow");
         m.pool = _address(json, ".pool");
         m.agentHub = _address(json, ".agentHub");
         m.configEngine = _address(json, ".configEngine");
+        if (VM.keyExistsJson(json, ".router")) m.router = _address(json, ".router");
         m.updateTypeSuffix = VM.parseJsonString(json, ".updateTypeSuffix");
         m.riskOracleDescription = VM.parseJsonString(json, ".riskOracleDescription");
-        m.expirationSeconds = VM.parseJsonUint(json, ".agents.expirationSeconds");
-        m.tauSeconds = VM.parseJsonUint(json, ".agents.tauSeconds");
+        m.assets = VM.parseJsonString(json, ".assets");
+    }
+
+    /// @dev The risk parameters of the market. Each may be a number or `"TODO"`, which reverts with the key's name.
+    function _parameters(string memory json, Market memory m) private pure {
+        m.expirationSeconds = _uint(json, ".agents.expirationSeconds");
+        m.tauSeconds = _uint(json, ".agents.tauSeconds");
         m.bounds = IRvm.Bounds({
-            alphaBpsLimit: uint16(VM.parseJsonUint(json, ".bounds.alphaBpsLimit")),
-            cutBandBpsLimit: uint16(VM.parseJsonUint(json, ".bounds.cutBandBpsLimit")),
-            maxIncreaseBps: uint16(VM.parseJsonUint(json, ".bounds.maxIncreaseBps")),
-            cooldown: uint40(VM.parseJsonUint(json, ".bounds.cooldownSeconds"))
+            alphaBpsLimit: uint16(_uint(json, ".bounds.alphaBpsLimit")),
+            cutBandBpsLimit: uint16(_uint(json, ".bounds.cutBandBpsLimit")),
+            maxIncreaseBps: uint16(_uint(json, ".bounds.maxIncreaseBps")),
+            cooldown: uint40(_uint(json, ".bounds.cooldownSeconds"))
         });
         m.defaults = ICapsParameterRegistry.WorkflowParams({
             enabled: VM.parseJsonBool(json, ".defaults.enabled"),
-            triggerBps: uint16(VM.parseJsonUint(json, ".defaults.triggerBps")),
-            marginBps: uint16(VM.parseJsonUint(json, ".defaults.marginBps")),
-            minMarginTokens: uint64(VM.parseUint(VM.parseJsonString(json, ".defaults.minMarginTokens")))
+            triggerBps: uint16(_uint(json, ".defaults.triggerBps")),
+            marginBps: uint16(_uint(json, ".defaults.marginBps")),
+            minMarginTokens: uint64(_uint(json, ".defaults.minMarginTokens"))
         });
-        m.assets = VM.parseJsonString(json, ".assets");
     }
 
     /// @notice The route, read only by step 4, so steps 0 to 3 can run before the workflow owner is known.
@@ -165,7 +183,7 @@ library CapsConfig {
         string memory json = VM.readFile(string.concat(DIR, "config/", label, ".json"));
         route.forwarder = _address(json, ".route.forwarder");
         route.workflowOwner = _address(json, ".route.workflowOwner");
-        route.maxReportAgeSeconds = uint64(VM.parseJsonUint(json, ".route.maxReportAgeSeconds"));
+        route.maxReportAgeSeconds = uint64(_uint(json, ".route.maxReportAgeSeconds"));
     }
 
     /// @notice The forwarder, read only by step 5. Reverts on any `"TODO"`, including the limits.
